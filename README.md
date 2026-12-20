@@ -5,13 +5,23 @@ Export your Tinkercad design with **Export → GLTF (.glb)**. Give it a short fi
 - **[Add a model to an existing website](#1-add-a-model-to-an-existing-website)** if you already have an HTML page. Visitors can drag the model to rotate it.
 - **[Publish a standalone page with GitHub Pages](#2-publish-a-standalone-page-with-github-pages)** if you want a complete page with a title, credits and animation controls.
 
-## 1. Add a model to an existing website
+## Option 1. Add a model to an existing website
+
+### Get the 3D file
+
+This viewer will show .glb files. While you can use a number of software to make these, this tutorial focuses on [Tinkercad](https://tinkercad.com). Tinkercad lets you export different file types; the one you need for this is a .glb file.
+
+- Click Export
+- Click __GTLF (.glb)
+- Save the file to your computer.
+
+You will move the file into a specific folder in the next step.
 
 ### Download the viewer
 
 1. On the GitHub repository page, open **Releases** and select the latest release. Under **Assets**, download **viewer.zip**. Skip the source code downloads.
 2. Unzip the file. Copy the entire **viewer** folder next to your HTML file. Keep the files inside it together.
-3. Create a folder named **models** beside **viewer** and put your GLB there.
+3. Create a folder named **models** beside **viewer** and put your __.glb__ file from the previous step there.
 
 Your website should look like this. Keep your existing files too.
 
@@ -28,7 +38,7 @@ my-website/
 
 ### Add the model to your HTML
 
-Paste these two lines once inside the page's `<head>`, in this order.
+Paste these two lines once inside the page's `<head>`, in this order. 
 
 ```html
 <script defer src="viewer/three.bundle.js"></script>
@@ -44,7 +54,9 @@ Paste this in the `<body>` where you want the model to appear.
 </model-3d>
 ```
 
-Change `rocket.glb` to your filename, including the exact capitalization. Replace the description in `aria-label` with a short description of your model. Paths start from the HTML file. If your page is one folder deeper, use `../viewer/` and `../models/` instead.
+__Change `rocket.glb` to your filename__, including the exact spelling and capitalization of your filename. Replace the description in `aria-label` with a short description of your model. Keep the quotes. 
+
+If your HTML file is not in the root folder then you may need to change the path. Paths start from the HTML file. If your page is one folder deeper, use `../viewer/` and `../models/` instead.
 
 The viewer has a transparent background and adds no captions or controls. Choose what text, credit or license to put around it. To show another model, repeat the model tag with a different file.
 
@@ -64,7 +76,7 @@ model-3d {
 
 Preview through a web server such as VS Code Live Server. Publish the **viewer** and **models** folders with the rest of your website.
 
-## 2. Publish a standalone page with GitHub Pages
+## Option 2. Publish a standalone page with GitHub Pages
 
 ### Create your repository
 
@@ -110,5 +122,9 @@ In **style.css**, change the colors and fonts inside `:root`. Try changing `--ac
 - Open your site through a web server or GitHub Pages. Double-clicking an HTML file can block GLB loading.
 - Check spelling, capitalization and folder locations. Check that the filename doesn't end in .glb.glb.
 - Use a browser with WebGL 2 and a self-contained Tinkercad GLB.
+
+## CREDITS
+
+The project was designed and finished by @profstein. OpenAI's GPT-6.3 Astra supported writing the code and drafting instructions.
 
 The viewer uses Three.js with its GLTFLoader and OrbitControls add-ons. Keep the included Three.js license with the library.
