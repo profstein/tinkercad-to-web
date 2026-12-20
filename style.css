@@ -17,6 +17,7 @@
   --body-font: Arial, sans-serif;
   --heading-font: Georgia, serif;
   --label-font: monospace;
+  --rights-font: monospace;
 }
 
 /* Page layout */
@@ -30,7 +31,8 @@ body {
   flex-direction: column;
   background: var(--background);
   color: var(--text);
-  font: 16px var(--body-font);
+  font-family: var(--body-font);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
 }
 header, footer, strong, .controls, .tools, button {
   display: flex;
@@ -41,12 +43,16 @@ header, footer {
   justify-content: space-between;
   padding: 22px 0;
   color: var(--muted);
-  font-size: 14px;
 }
 header { border-bottom: 1px solid var(--line); }
-strong { font-size: 20px; color: var(--text); letter-spacing: -.6px; }
-footer, .modes span {
-  font: 12px var(--label-font);
+strong { color: var(--text); letter-spacing: -.6px; }
+footer {
+  font: clamp(.625rem, .5625rem + .3125vw, .75rem) var(--label-font);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.modes span {
+  font: clamp(.75rem, .675rem + .375vw, .9375rem) var(--label-font);
   text-transform: uppercase;
   letter-spacing: 1.5px;
 }
@@ -61,7 +67,7 @@ main {
 /* Title, description and credits */
 section { padding: 32px 0; overflow-wrap: anywhere; }
 h1 {
-  font: normal clamp(46px, 5.5vw, 90px)/1 var(--heading-font);
+  font: normal clamp(2.875rem, 5.5vw, 5.625rem)/1 var(--heading-font);
   letter-spacing: -.06em;
   margin: 0 0 18px;
 }
@@ -69,20 +75,24 @@ svg, em, output, a { color: var(--accent); }
 a { text-underline-offset: 3px; }
 section > p {
   color: var(--muted);
-  font-size: 18px;
+  font-size: clamp(.9375rem, .84375rem + .46875vw, 1.125rem);
   line-height: 1.55;
   max-width: 38ch;
 }
 .credits {
-  font-size: 14px;
+  font-size: clamp(.875rem, .7875rem + .4375vw, 1.09375rem);
   color: var(--muted);
   line-height: 1.6;
   border-left: 2px solid var(--accent);
   padding-left: 14px;
 }
 .credits p { margin: 0; }
+#rights, .rights { font-family: var(--rights-font); }
 .creator { color: var(--text); font-weight: bold; }
 .credits img { max-width: 100%; vertical-align: middle; }
+.creator{
+  font-size: clamp(1.15rem, 1rem + .15rem, 1.35rem);
+}
 
 /* Motion controls */
 button {
@@ -100,13 +110,15 @@ button:hover { color: var(--text); background: var(--hover); }
   border-bottom: 1px solid var(--line);
   padding: 16px 14px;
   gap: 20px;
-  font-size: 18px;
+  font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
 }
 .modes span { opacity: .7; }
 button[aria-pressed="true"] { background: var(--selected); color: var(--accent); }
 .modes button[aria-pressed="true"] { box-shadow: inset 2px 0 var(--accent); }
 .modes button[aria-pressed="true"]::after { content: '✦'; margin-left: auto; }
-.controls, .tools { font-size: 14px; color: var(--muted); }
+.controls, .tools { color: var(--muted); }
+.controls { font-size: clamp(.875rem, .7875rem + .4375vw, 1.09375rem); }
+.tools { font-size: clamp(.75rem, .6875rem + .3125vw, .875rem); }
 #play, #reset, #color {
   border: 1px solid var(--button-border);
   border-radius: 25px;
@@ -141,30 +153,30 @@ output { min-width: 42px; }
   left: 14.65%;
   transform: translate(-50%, -50%);
   color: var(--accent);
-  font-size: 23px;
+  font-size: clamp(1.4375rem, 1.29375rem + .71875vw, 1.796875rem);
 }
 .orbit::after { top: 85.35%; left: 85.35%; }
 #scene { position: absolute; inset: 0 0 60px; cursor: grab; }
 #scene:active { cursor: grabbing; }
 .tools, #progress { position: absolute; bottom: 14px; justify-content: center; }
-#progress { bottom: 65px; font: 14px var(--label-font); color: var(--accent); }
+#progress { bottom: 65px; font: clamp(.875rem, .7875rem + .4375vw, 1.09375rem) var(--label-font); color: var(--accent); }
 progress { accent-color: var(--accent); height: 7px; vertical-align: middle; }
 #status { z-index: 2; text-align: center; }
 
 /* Small screens */
 @media (max-width: 820px) {
-  header, footer { font-size: 10px; padding: 14px 0; }
-  strong { font-size: 16px; gap: 6px; }
+  header, footer { padding: 14px 0; }
+  strong { gap: 6px; }
   main { display: flex; flex-direction: column; justify-content: center; }
   section { display: contents; }
   h1 { margin: 22px 0 0; text-align: center; max-width: 100%; }
-  section > p { text-align: center; font-size: 15px; margin: 10px 0; }
+  section > p { text-align: center; margin: 10px 0; }
   .credits { border: 0; padding: 0; text-align: center; max-width: 100%; }
   .stage { order: 1; width: 100%; height: clamp(330px, 49svh, 510px); }
   .orbit { width: min(80%, 36svh); margin-bottom: 45px; }
-  .tools { font-size: 12px; bottom: 5px; gap: 7px; }
+  .tools { bottom: 5px; gap: 7px; }
   .tools #reset, .tools #color { padding: 8px; }
   .modes, .controls { width: 100%; order: 2; margin: 12px auto; }
-  .modes button { padding: 11px; font-size: 16px; }
+  .modes button { padding: 11px; }
   .controls { margin-bottom: 22px; }
 }
