@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>3D Model Showcase</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="viewer/three.bundle.js"></script>
+  <script defer src="viewer/viewer.js"></script>
+  <script defer src="motion.js"></script>
+</head>
+
+<body>
+  <header>
+    <strong><svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M16 2 29 9v14l-13 7-13-7V9zM3 9l13 7 13-7M16 16v14M10 5l13 8v6" />
+      </svg>3D Model Showcase</strong>
+    <span>Tinkercad &nbsp; → &nbsp; Three.js</span>
+  </header>
+  <main>
+    <section>
+      <!-- Edit the title, description, creator and license below. -->
+      <h1>Pocket <em>Rocket</em></h1>
+      <p>A tiny ship for a big adventure. Drag to explore its fins and portholes.</p>
+      <div class="credits">
+        <p class="creator">Design by <span id="artist">Your Name</span></p>
+        <div id="rights">write license here</div>
+        <p class="software">Created in <a href="https://tinkercad.com">Tinkercad</a>. Shown with <a
+            href="https://threejs.org/">three.js</a></p>
+      </div>
+      <!-- END PROJECT -->
+      <div class="modes" role="group" aria-label="Motion style">
+        <button aria-pressed="true"><span>01</span>Turntable</button>
+        <button aria-pressed="false"><span>02</span>Float</button>
+        <button aria-pressed="false"><span>03</span>Loading reveal</button>
+      </div>
+      <div class="controls">
+        <button id="play">Pause</button>
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min=".25" max="2" step=".25" value="1">
+        <output for="speed">1×</output>
+      </div>
+    </section>
+    <div class="stage">
+      <div class="orbit"></div>
+      <div id="scene" aria-label="Interactive 3D viewer"></div>
+      <div id="status" role="status">Loading model…</div>
+      <div id="progress" hidden><progress max="1"></progress> <span></span></div>
+      <div class="tools"><span>Drag to orbit</span><button id="color" aria-pressed="false">Flat colors</button> <button
+          id="reset">↺ &nbsp;Reset view</button></div>
+    </div>
+  </main>
+  <footer><span id="stats"></span></footer>
+</body>
+</html>
