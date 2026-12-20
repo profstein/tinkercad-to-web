@@ -6,8 +6,8 @@ This viewer will show .glb files on a web page.
 
 While you can use a number of software to make these, this tutorial focuses on [Tinkercad](https://tinkercad.com). Tinkercad lets you export different file types; the one you need for this is a .glb file. Export your Tinkercad design with **Export → GLTF (.glb)**. 
 
-- Click Export
-- Click __GTLF (.glb)
+- Click __Export__
+- Click __GTLF (.glb)__
 - Give it a short filename like `rocket.glb`.
 - Save the file to your computer.
 
