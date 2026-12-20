@@ -1,27 +1,30 @@
 # 3D Model Showcase
 
-Export your Tinkercad design with **Export → GLTF (.glb)**. Give it a short filename like `rocket.glb`. Choose one of the two options below.
+This viewer will show .glb files on a web page. 
+
+### Get the 3D file
+
+While you can use a number of software to make these, this tutorial focuses on [Tinkercad](https://tinkercad.com). Tinkercad lets you export different file types; the one you need for this is a .glb file. Export your Tinkercad design with **Export → GLTF (.glb)**. 
+
+- Click Export
+- Click __GTLF (.glb)
+- Give it a short filename like `rocket.glb`.
+- Save the file to your computer.
+
+Choose one of the two options below.
+
+You will move the file into a specific folder in the options below.
 
 - **[Add a model to an existing website](#1-add-a-model-to-an-existing-website)** if you already have an HTML page. Visitors can drag the model to rotate it.
 - **[Publish a standalone page with GitHub Pages](#2-publish-a-standalone-page-with-github-pages)** if you want a complete page with a title, credits and animation controls.
 
 ## Option 1. Add a model to an existing website
 
-### Get the 3D file
-
-This viewer will show .glb files. While you can use a number of software to make these, this tutorial focuses on [Tinkercad](https://tinkercad.com). Tinkercad lets you export different file types; the one you need for this is a .glb file.
-
-- Click Export
-- Click __GTLF (.glb)
-- Save the file to your computer.
-
-You will move the file into a specific folder in the next step.
-
 ### Download the viewer
 
 1. On the GitHub repository page, open **Releases** and select the latest release. Under **Assets**, download **viewer.zip**. Skip the source code downloads.
 2. Unzip the file. Copy the entire **viewer** folder next to your HTML file. Keep the files inside it together.
-3. Create a folder named **models** beside **viewer** and put your __.glb__ file from the previous step there.
+3. Create a folder named **models** beside **viewer** and put your __.glb__ file from before there.
 
 Your website should look like this. Keep your existing files too.
 
